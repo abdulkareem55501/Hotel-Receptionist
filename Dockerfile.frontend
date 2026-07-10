@@ -1,0 +1,47 @@
+# ============================================================================
+# AI Hotel Receptionist - Frontend Dockerfile
+# ============================================================================
+# Multi-stage build: builder → production
+
+# Stage 1: Build
+FROM node:20-alpine as builder
+
+WORKDIR /build
+
+# Copy package files
+COPY frontend/package.json frontend/package-lock.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY frontend/ .
+
+# Build application
+RUN npm run build
+
+
+# Stage 2: Serve
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install serve to run the application
+RUN npm install -g serve
+
+# Copy built application from builder
+COPY --from=builder /build/dist ./dist
+
+# Set environment variables
+ENV PORT=3000 \
+    NODE_ENV=production
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD wget --quiet --tries=1 --spider http://localhost:${PORT}/ || exit 1
+
+# Expose port
+EXPOSE ${PORT}
+
+# Start application
+CMD ["serve", "-s", "dist", "-l", "3000"]

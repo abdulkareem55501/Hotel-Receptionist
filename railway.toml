@@ -1,0 +1,25 @@
+# ============================================================================
+# AI Hotel Receptionist - Railway Deployment Configuration
+# ============================================================================
+# Deploy to Railway with: railway up
+
+[build]
+builder = "dockerfile"
+context = "."
+dockerfilePath = "Dockerfile.backend"
+
+[deploy]
+startCommand = "cd backend && python main.py"
+restartPolicyMaxRetries = 5
+healthchecks.enabled = true
+
+[env]
+PORT = "8000"
+HOST = "0.0.0.0"
+ENVIRONMENT = "production"
+DEBUG = "false"
+PYTHONUNBUFFERED = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+LOG_LEVEL = "INFO"
+DATABASE_URL = "${{DATABASE_URL}}"
+GEMINI_API_KEY = "${{GEMINI_API_KEY}}"

@@ -1,0 +1,114 @@
+# ============================================================================
+# AI Hotel Receptionist - Docker Compose Configuration
+# ============================================================================
+# Local development environment with both backend and frontend
+
+version: '3.9'
+
+services:
+  # Backend: FastAPI + LangGraph + MCP
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: hotel_receptionist_backend
+    environment:
+      # Database
+      DATABASE_URL: sqlite:///./hotel_receptionist.db
+      ECHO_SQL: "false"
+
+      # Server
+      HOST: 0.0.0.0
+      PORT: 8000
+      ENVIRONMENT: production
+      DEBUG: "false"
+
+      # LLM
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      LLM_MODEL: gemini-2.5-flash
+      LLM_TEMPERATURE: 0.7
+      LLM_MAX_TOKENS: 1000
+
+      # CORS
+      ALLOWED_ORIGINS: http://localhost:3000,http://frontend:3000,http://localhost:8000
+      CORS_ALLOW_CREDENTIALS: "true"
+
+      # Logging
+      LOG_LEVEL: INFO
+
+      # MCP
+      MCP_TIMEOUT: 30
+      MCP_MAX_RETRIES: 3
+
+      # Hotel Settings
+      HOTEL_NAME: NexCell Premium Hotel
+      HOTEL_LOCATION: San Francisco, CA
+      HOTEL_PHONE: +1-555-HOTEL-1
+      HOTEL_EMAIL: reservations@nexcellhotel.com
+
+      # Email
+      EMAIL_PROVIDER: mock
+
+      # Cache
+      CACHE_TTL: 3600
+      MAX_CONVERSATION_HISTORY: 50
+
+      # Features
+      ENABLE_VOICE: "false"
+      ENABLE_ANALYTICS: "true"
+      ENABLE_BOOKING_CONFIRMATION: "true"
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - backend_db:/app/backend/hotel_receptionist.db
+      - backend_logs:/app/backend/logs
+
+    networks:
+      - hotel_network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Frontend: React + Vite
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: hotel_receptionist_frontend
+    environment:
+      VITE_API_URL: http://backend:8000
+      NODE_ENV: production
+      PORT: 3000
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - hotel_network
+
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  backend_db:
+    driver: local
+  backend_logs:
+    driver: local
+
+networks:
+  hotel_network:
+    driver: bridge

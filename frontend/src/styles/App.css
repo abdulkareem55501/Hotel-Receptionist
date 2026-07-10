@@ -1,0 +1,242 @@
+/* ============================================================================
+   APP LAYOUT & STYLING
+   ============================================================================ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, var(--light-gray) 0%, #c3cfe2 100%);
+}
+
+/* Loading State */
+.app-loading {
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-container {
+  text-align: center;
+  background: var(--white);
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--medium-gray);
+  border-top-color: var(--primary-navy);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 2rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container h1 {
+  margin: 1rem 0 0.5rem;
+}
+
+.loading-container p {
+  color: var(--dark-gray);
+}
+
+/* ============================================================================
+   MAIN LAYOUT
+   ============================================================================ */
+
+.app-container {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+/* Main Chat Area */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Sidebar */
+.app-sidebar {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+/* ============================================================================
+   INFO CARDS
+   ============================================================================ */
+
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.info-card h3 {
+  margin-bottom: 1rem;
+  color: var(--primary-navy);
+  font-size: 1.1rem;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-card li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.95rem;
+  color: var(--dark-gray);
+  line-height: 1.4;
+}
+
+.info-card li:before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+/* ============================================================================
+   ALERTS & ERRORS
+   ============================================================================ */
+
+.alert {
+  margin: 1rem;
+}
+
+.alert-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.alert-error strong {
+  color: var(--error);
+}
+
+.alert-error p {
+  margin: 0.25rem 0 0 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .app-container {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .app-sidebar {
+    width: 280px;
+  }
+
+  .info-card {
+    padding: 1rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .app-main {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    max-height: 200px;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .app-sidebar > * {
+    flex-shrink: 0;
+    min-width: 250px;
+  }
+
+  .loading-container {
+    padding: 2rem 1rem;
+  }
+
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .app-container {
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+
+  .app-main {
+    border-radius: var(--radius-md);
+  }
+
+  .info-card {
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+  }
+
+  .info-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .info-card li {
+    font-size: 0.9rem;
+    padding: 0.4rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .alert {
+    margin: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .loading-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .loading-container h1 {
+    font-size: 1.75rem;
+  }
+}

@@ -1,0 +1,154 @@
+/* ============================================================================
+   HEADER STYLING
+   ============================================================================ */
+
+.header {
+  background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-light) 100%);
+  color: var(--white);
+  padding: 1.5rem 0;
+  box-shadow: var(--shadow-lg);
+  border-bottom: 3px solid var(--accent-gold);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Brand Section */
+.header-brand h1 {
+  color: var(--white);
+  font-size: 1.8rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.header-brand p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0 0;
+  font-weight: 300;
+}
+
+/* Guest Greeting */
+.header-guest {
+  text-align: center;
+}
+
+.header-guest p {
+  color: var(--white);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.header-guest strong {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #86efac;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* Status Indicator */
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.status-text {
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 0;
+  }
+
+  .header-container {
+    padding: 0 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .header-brand h1 {
+    font-size: 1.4rem;
+  }
+
+  .header-brand p {
+    font-size: 0.8rem;
+  }
+
+  .header-guest {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.75rem 0;
+  }
+
+  .header-container {
+    padding: 0 0.75rem;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .header-brand h1 {
+    font-size: 1.2rem;
+  }
+
+  .header-brand p {
+    font-size: 0.75rem;
+  }
+
+  .header-guest {
+    width: 100%;
+  }
+
+  .header-status {
+    width: 100%;
+    justify-content: center;
+  }
+}

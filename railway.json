@@ -1,0 +1,34 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "dockerfile",
+    "context": ".",
+    "dockerfilePath": "Dockerfile.backend"
+  },
+  "deploy": {
+    "startCommand": "cd backend && python main.py",
+    "restartPolicyMaxRetries": 5,
+    "healthchecks": {
+      "enabled": true,
+      "interval": 30,
+      "timeout": 10
+    }
+  },
+  "env": {
+    "PORT": "8000",
+    "HOST": "0.0.0.0",
+    "ENVIRONMENT": "production",
+    "DEBUG": "false",
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LOG_LEVEL": "INFO",
+    "DATABASE_URL": {
+      "description": "Database URL",
+      "default": "sqlite:///./hotel_receptionist.db"
+    },
+    "GEMINI_API_KEY": {
+      "description": "Google Gemini API Key",
+      "default": ""
+    }
+  }
+}
